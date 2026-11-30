@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 370" role="img" aria-label="Reno cantando villancicos">
+<style>
+  .sway{transform-origin:100px 355px;animation:sway 3s ease-in-out infinite}
+  .mouth{transform-box:fill-box;transform-origin:50% 20%;animation:sing .8s ease-in-out infinite}
+  .note{animation:float 3s ease-in infinite;opacity:0}
+  .n2{animation-delay:1.5s}
+  @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  @keyframes sing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+  @keyframes float{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(18px,-60px)}}
+  @media (prefers-reduced-motion:reduce){.sway,.mouth,.note{animation:none}.note{opacity:1}}
+</style>
+<g class="sway">
+  <!-- cuernos -->
+  <g fill="none" stroke="#d2b48c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 82 C68 62 52 40 38 12"/>
+    <path d="M66 62 L42 60"/><path d="M55 44 L30 36"/><path d="M47 30 L58 12"/>
+    <path d="M120 82 C132 62 148 40 162 12"/>
+    <path d="M134 62 L158 60"/><path d="M145 44 L170 36"/><path d="M153 30 L142 12"/>
+  </g>
+  <!-- cuerpo -->
+  <path d="M100 150 L16 355 Q100 364 184 355 Z" fill="#b58c62" stroke="#94704c" stroke-width="2"/>
+  <!-- cabeza -->
+  <circle cx="100" cy="120" r="56" fill="#a9805a" stroke="#8c6a48" stroke-width="3"/>
+  <!-- nariz -->
+  <circle cx="100" cy="64" r="12" fill="#d62b2b"/>
+  <circle cx="96" cy="60" r="3.5" fill="#fff" opacity=".45"/>
+  <!-- boca cantando -->
+  <g class="mouth">
+    <ellipse cx="100" cy="130" rx="30" ry="37" fill="#161616"/>
+    <rect x="86" y="94" width="13" height="18" rx="2" fill="#fff"/>
+    <rect x="101" y="94" width="13" height="18" rx="2" fill="#fff"/>
+    <circle cx="100" cy="148" r="15" fill="#d62b2b"/>
+  </g>
+  <!-- librito de villancicos -->
+  <circle cx="48" cy="262" r="10" fill="#c9a27a"/>
+  <circle cx="152" cy="262" r="10" fill="#c9a27a"/>
+  <path d="M50 230 L100 240 L100 302 L50 292 Z" fill="#d32f2f"/>
+  <path d="M100 240 L150 230 L150 292 L100 302 Z" fill="#a51d1d"/>
+  <!-- notas -->
+  <text class="note" x="140" y="100" font-size="22" fill="#f5c542">♪</text>
+  <text class="note n2" x="150" y="85" font-size="18" fill="#f5c542">♫</text>
+</g>
+</svg>

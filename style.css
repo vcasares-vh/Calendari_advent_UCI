@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark only;--bg1:#0b1d3a;--bg2:#143b5c;--txt:#f6f1e7;--muted:#a9bdd1;--red:#d6283b;--gold:#f5c542;--card:rgba(255,255,255,.08)}
+body{margin:0;min-height:100vh;color:var(--txt);font-family:"Trebuchet MS",system-ui,sans-serif;
+ background:linear-gradient(180deg,var(--bg1),var(--bg2));background-color:#0b1d3a;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+
+/* Garlanda de llums */
+.garland{position:relative;z-index:2;height:92px;margin-bottom:-14px;width:100%;pointer-events:none}
+.garland canvas{position:absolute;inset:0;width:100%;height:100%}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px 40px}
+.kicker{display:block;width:clamp(140px,38vw,220px);height:auto;margin:2px auto -4px}
+h1{text-align:center;font-family:Georgia,serif;white-space:nowrap;font-size:clamp(1.5rem,8vw,2.8rem);margin:0 0 22px;
+ text-shadow:0 0 18px #ffd27a55}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.day{aspect-ratio:1/1.05;border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:var(--card);border:2px solid #fff3;overflow:hidden;position:relative}
+.day .n{font-family:Georgia,serif;font-size:clamp(1.5rem,7vw,2.3rem);font-weight:bold;color:var(--gold)}
+.day .w{font-size:clamp(.75rem,3.2vw,1rem);color:#fff;font-weight:bold;overflow-wrap:anywhere;margin-top:2px}
+.day.scratch{border-color:var(--gold);box-shadow:0 0 14px #f5c54255}
+.day.scratch .w{color:var(--gold);font-size:clamp(.8rem,3.4vw,1.1rem)}
+.day canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none;transition:opacity .6s}
+.day canvas.gone{opacity:0;pointer-events:none}
+.day.just{animation:pop .6s both}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#msg{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,1fr)}}
+
+/* Rens que treuen el cap pels costats */
+.reno{position:fixed;bottom:-30px;width:88px;height:auto;z-index:3;pointer-events:none;user-select:none;transform-origin:50% 100%}
+.reno-izq{left:0;transform:translateX(-42%) rotate(32deg)}
+.reno-der{right:0;transform:translateX(42%) rotate(-32deg) scaleX(-1)}
+
+main{padding-bottom:130px}
+@media(min-width:900px){main{padding-bottom:40px}.reno{bottom:-4vh;width:clamp(110px,calc((100vw - 760px)*.36),290px)}}
